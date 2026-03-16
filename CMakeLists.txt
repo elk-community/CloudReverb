@@ -37,9 +37,9 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 add_compile_definitions(_USE_MATH_DEFINES)
 
-# find_package(JUCE CONFIG REQUIRED)        # If you've installed JUCE to your system
+find_package(JUCE CONFIG REQUIRED)        # If you've installed JUCE to your system
 # or
-add_subdirectory(JUCE)                    # If you've put JUCE in a subdirectory called JUCE
+# add_subdirectory(JUCE)                    # If you've put JUCE in a subdirectory called JUCE
 
 add_subdirectory(audio_engine)
 
@@ -69,9 +69,10 @@ juce_add_plugin(CloudReverb
     PLUGIN_MANUFACTURER_CODE ODUT               # A four-character manufacturer id with at least one upper-case character
     PLUGIN_CODE Pm4e                            # A unique four-character plugin id with at least one upper-case character
     LV2URI "http://github.com/xunil-cloud/CloudReverb"
-    FORMATS AU VST3 LV2 Standalone                  # The formats to build. Other valid formats are: AAX Unity VST AU AUv3
+    FORMATS VST3                        # The formats to build. Other valid formats are: AAX Unity VST AU AUv3
     VST2_CATEGORY kPlugCategEffect
     VST3_CATEGORIES Fx Reverb
+    VST3_AUTO_MANIFEST FALSE
     AU_MAIN_TYPE kAudioUnitType_Effect
     PRODUCT_NAME "CloudReverb")        # The name of the final executable, which can differ from the target name
 
@@ -147,5 +148,4 @@ target_link_libraries(CloudReverb PRIVATE
     audio_engine
     PUBLIC
     juce::juce_recommended_config_flags
-    juce::juce_recommended_lto_flags
     juce::juce_recommended_warning_flags)
